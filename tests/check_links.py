@@ -17,7 +17,7 @@ BOTS_REFUSED = ('linkedin.com',)  # answers every script with an error, so a che
 
 def link_problem(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'cv-link-check'})
-    for attempt in range(3):
+    for _ in range(3):
         try:
             with urllib.request.urlopen(req, timeout=15):
                 return None

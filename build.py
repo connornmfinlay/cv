@@ -21,7 +21,8 @@ def links(p):
     demo = f'https://{OWNER}.github.io/projects/#{p["repo"]}'
     code = None if p.get('private') else f'https://github.com/{OWNER}/{p["repo"]}'
     run = f'{code}/actions/workflows/{p["workflow"]}' if code and p.get('workflow') else None
-    return dict(p, demo_only=bool(p.get('demo')), title=p.get('title', p['repo']), private=bool(p.get('private')), code=code, run=run,
+    return dict(p, title=p.get('title', p['repo']), private=bool(p.get('private')), demo_only=bool(p.get('demo')),
+                code=code, run=run,
                 demo=demo if p.get('demo') or p.get('private') else p.get('url'))
 
 
