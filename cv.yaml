@@ -1,0 +1,77 @@
+# The public CV. Edit this file, open a pull request, and the pipeline does the rest.
+# No phone number, street address or employer names: tests/check.py fails the build if they appear.
+name: Connor Finlay
+title: Infrastructure & DevOps Engineer
+location: Israel
+email: cnm.finlay@gmail.com
+links:
+  - {label: Portfolio, url: https://connornmfinlay.github.io/}
+  - {label: GitHub, url: https://github.com/connornmfinlay}
+  - {label: LinkedIn, url: https://www.linkedin.com/in/connor-noam-matosevich-finlay-40669121b/}
+
+profile: >-
+  DevOps and infrastructure engineer with 3 years of running on-premises Linux, GPU nodes and the platform
+  services around them. I automate provisioning with Ansible and Terraform under Git, run containers and
+  Kubernetes, and build security and monitoring in from the start. Certified Kubernetes Administrator with a
+  First Class degree in cyber security.
+
+skills:
+  - {group: CI/CD, text: "GitHub Actions (tests, security scans, releases, Pages deployments), Gitea Actions, Rundeck"}
+  - {group: Infrastructure as Code, text: "Ansible (3 years), Terraform (2 years), Packer, MAAS, cloud-init"}
+  - {group: Platforms, text: "Linux (Rocky, Ubuntu), Kubernetes, Docker, Podman, LXD, OpenStack, Ceph"}
+  - {group: Monitoring and security, text: "Prometheus, Grafana, CheckMK, Wazuh SIEM, OpenTelemetry, CodeQL, OWASP ZAP"}
+  - {group: Languages, text: "Python, Bash, Go, TypeScript"}
+
+experience:
+  - role: Infrastructure and DevOps engineer, GPU computing
+    dates: August 2023 to October 2026
+    points:
+      - Wrote the Ansible roles that configure every type of node, taking one through configuration in around 25 minutes.
+      - Put bare-metal provisioning under Terraform and Git, with every change reviewed before merging.
+      - Ran maintenance through scheduled Rundeck jobs and redundant service pairs, so patching caused no downtime.
+      - Designed and deployed a distributed Wazuh SIEM to replace a single server.
+      - Wrote health checks that catch GPU, network and disk faults before users notice.
+
+# "repo" gets a code link and, if "workflow" is set, a live status badge.
+# "private" projects link to the portfolio, which shows what can be public.
+projects:
+  - repo: agentwatch
+    workflow: ci.yml
+    demo: true
+    text: >-
+      Monitoring and guardrails for AI coding agents, in Python. Every pull request runs unit tests on three Python
+      versions, CodeQL, and integration tests against real Prometheus, Loki, Elasticsearch and OpenTelemetry servers.
+  - repo: connornmfinlay.github.io
+    title: Portfolio website
+    workflow: deploy.yml
+    url: https://connornmfinlay.github.io/
+    text: >-
+      TypeScript site that builds live demos from my other repos. GitHub Actions deploys it on every push and nightly,
+      and the build fails if private details would be published.
+  - repo: cv
+    title: This CV
+    workflow: cv.yml
+    url: https://connornmfinlay.github.io/cv/
+    text: >-
+      Written as one YAML file. Pull requests build and check the page and PDF; merging deploys them, and a tag publishes
+      a release.
+  - repo: zap-testing-env
+    workflow: ci.yml
+    demo: true
+    text: One-command web security lab with OWASP ZAP and vulnerable apps. CI builds it, starts it and checks each site answers.
+  - repo: rpi-cluster
+    workflow: ci.yml
+    demo: true
+    text: Ansible playbooks for a Raspberry Pi cluster, syntax-checked and linted in CI.
+  - repo: gpu-fleet-ansible
+    title: GPU fleet automation
+    private: true
+    text: Ansible for a GPU node fleet, covering networking, monitoring agents, health checks and rolling updates.
+
+certifications:
+  - Certified Kubernetes Administrator (CKA), The Linux Foundation, 2026
+  - Cisco CCNAv7
+education:
+  - BEng (Hons) Cyber Security, First Class Honours, 2026
+languages: English (native), Hebrew (fluent)
+note: The projects here were built with help from Claude Code. Employer details and references are available on request.
