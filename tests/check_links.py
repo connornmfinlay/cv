@@ -12,6 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
 import build
 
+OWN_PAGE = 'https://connornmfinlay.github.io/cv/'
 BOTS_REFUSED = ('linkedin.com',)  # answers every script with an error, so a check there means nothing
 
 
@@ -33,6 +34,8 @@ def link_problem(url):
 def main():
     urls = sorted({u for u in re.findall(r'(?:href|src)="(https://[^"#]+)', build.render())
                    if not any(b in u for b in BOTS_REFUSED)})
+    if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
+        urls = [u for u in urls if u != OWN_PAGE]  # this version is not deployed yet
     with ThreadPoolExecutor(8) as pool:
         problems = [p for p in pool.map(link_problem, urls) if p]
     for p in problems:
