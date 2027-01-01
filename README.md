@@ -44,5 +44,6 @@ python tests/check_links.py
 |---|---|
 | [agentwatch](https://github.com/connornmfinlay/agentwatch) | Unit tests, CodeQL, and integration tests against real monitoring servers |
 | [Portfolio](https://github.com/connornmfinlay/connornmfinlay.github.io) | Builds live demos from my other repos and deploys them |
+| [low-battery](https://github.com/connornmfinlay/low-battery) | Tests the game's rules, plays it in a real browser, then deploys it |
 | [zap-testing-env](https://github.com/connornmfinlay/zap-testing-env) | Builds and starts a web security lab, then checks each site answers |
 | [rpi-cluster](https://github.com/connornmfinlay/rpi-cluster) | Lints and syntax-checks Ansible playbooks |
