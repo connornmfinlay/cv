@@ -55,6 +55,13 @@ projects:
     text: >-
       Written as one YAML file. Pull requests build and check the page and PDF; merging deploys them, and a tag publishes
       a release.
+  - repo: low-battery
+    title: Low Battery
+    workflow: ci.yml
+    url: https://connornmfinlay.github.io/low-battery/
+    text: >-
+      3D phone game in TypeScript that works offline, with an online leaderboard on Cloudflare Workers. Every pull request
+      is played through in a real browser before it can go live.
   - repo: zap-testing-env
     workflow: ci.yml
     demo: true
