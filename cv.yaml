@@ -17,7 +17,7 @@ profile: >-
 
 skills:
   - {group: CI/CD, text: "GitHub Actions (tests, security scans, releases, Pages deployments), Gitea Actions, Rundeck"}
-  - {group: Infrastructure as Code, text: "Ansible (3 years), Terraform (2 years), Packer, MAAS, cloud-init"}
+  - {group: Infrastructure as Code, text: "Ansible (3 years), Terraform (2 years), Argo CD, Packer, MAAS, cloud-init"}
   - {group: Platforms, text: "Linux (Rocky, Ubuntu), Kubernetes, Docker, Podman, LXD, OpenStack, Ceph"}
   - {group: Monitoring and security, text: "Prometheus, Grafana, CheckMK, Wazuh SIEM, OpenTelemetry, CodeQL, OWASP ZAP"}
   - {group: Languages, text: "Python, Bash, Go, TypeScript"}
@@ -41,6 +41,13 @@ projects:
     text: >-
       Monitoring and guardrails for AI coding agents, in Python. Every pull request runs unit tests on three Python
       versions, CodeQL, and integration tests against real Prometheus, Loki, Elasticsearch and OpenTelemetry servers.
+  - repo: k8s-recovery-lab
+    title: Kubernetes recovery lab
+    workflow: ci.yml
+    url: https://connornmfinlay.github.io/k8s-recovery-lab/
+    text: >-
+      Terraform, Argo CD, Argo Rollouts and Prometheus. Every pull request builds a five-node cluster, breaks it four ways and
+      fails if it does not recover in time. A broken release is stopped and rolled back in about 30 seconds.
   - repo: connornmfinlay.github.io
     title: Portfolio website
     workflow: deploy.yml
